@@ -15,10 +15,10 @@ runs:
   using: composite
   steps:
     - name: Checkout
-      uses: actions/checkout@v4
+      uses: actions/checkout@v6
 
     - name: Configure AWS Credentials
-      uses: aws-actions/configure-aws-credentials@v4
+      uses: aws-actions/configure-aws-credentials@v6
       with:
         mask-aws-account-id: true
         role-duration-seconds: 900
@@ -27,7 +27,7 @@ runs:
         aws-region: ${{ env.AWS_REGION }}
 
     - name: Setup dotnet
-      uses: actions/setup-dotnet@v4
+      uses: actions/setup-dotnet@v6
       with:
         global-json-file: ${{ inputs.global_json_file }}
 
@@ -45,7 +45,7 @@ runs:
         dotnet test
 
     - name: Upload artifacts
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         path: |
           ./TestResults/*
