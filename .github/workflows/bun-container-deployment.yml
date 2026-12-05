@@ -23,7 +23,7 @@ jobs:
         cfg: ${{ fromJson(inputs.docker) }}
     steps:
       - name: Docker Build Push
-        uses: rwitzlib/github-action-templates/.github/actions/docker-build-push@v1.0.0
+        uses: rwitzlib/github-action-templates/.github/actions/docker-build-push@v1.13.0
         with:
           ecr_repo: ${{ matrix.cfg.ecr_repo }}
           dockerfile: ${{ matrix.cfg.dockerfile }}
@@ -40,10 +40,10 @@ jobs:
       contents: read
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Configure AWS Credentials
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@v6
         with:
           mask-aws-account-id: true
           role-duration-seconds: 900
@@ -52,7 +52,7 @@ jobs:
           aws-region: us-east-2
           
       - name: Terraform Setup
-        uses: hashicorp/setup-terraform@v3
+        uses: hashicorp/setup-terraform@v4
 
       - name: Terraform Validate
         working-directory: ${{ inputs.terraform_directory }}
@@ -73,10 +73,10 @@ jobs:
       contents: read
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Configure AWS Credentials
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@v6
         with:
           mask-aws-account-id: true
           role-duration-seconds: 900
@@ -85,7 +85,7 @@ jobs:
           aws-region: us-east-2
 
       - name: Terraform Setup
-        uses: hashicorp/setup-terraform@v3
+        uses: hashicorp/setup-terraform@v4
 
       - name: Setup Terraform Variables
         run: |
